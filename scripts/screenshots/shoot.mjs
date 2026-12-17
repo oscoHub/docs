@@ -6,8 +6,9 @@ import { join } from 'node:path'
 import { launch, APP, API, token, open, settle, IMAGES } from './lib.mjs'
 import { shots as first } from './shots.mjs'
 import { more } from './shots-more.mjs'
+import { v1 } from './shots-v1.mjs'
 
-const shots = [...first, ...more]
+const shots = [...first, ...more, ...v1]
 
 const filter = process.argv[2] ?? ''
 // A comma-separated list of prefixes picks several groups.

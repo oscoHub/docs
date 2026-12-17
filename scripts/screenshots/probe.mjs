@@ -14,6 +14,8 @@ const anon = steps[0] === 'anon'
 if (anon) steps.shift()
 const browser = await launch()
 const { page } = await open(browser, { auth: anon ? null : await token(), scale: 1 })
+page.on('pageerror', (e) => console.log('pageerror:', e.message))
+page.on('response', (r) => { if (r.status() >= 400) console.log('http', r.status(), r.url()) })
 await page.goto(`${APP}/${path}`)
 await settle(page, 1200)
 for (const s of steps) {

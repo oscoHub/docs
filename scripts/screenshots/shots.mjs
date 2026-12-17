@@ -33,10 +33,19 @@ Order before Friday for weekend delivery.`
 async function composer(page, h, channels = []) {
   await page.getByRole('button', { name: 'New Post' }).first().click()
   await h.wait(700)
+  // Opened from Create it starts with up to three channels (#706); a shot
+  // that names its channels clears those first.
   if (channels.length) {
-    await page.getByRole('button', { name: 'Choose channels' }).first().click()
+    // The picker keeps at least one, so tick the wanted ones before
+    // unticking the defaults that aren't.
+    await page.getByRole('button', { name: 'Add another channel' }).first().click()
     await h.wait(400)
-    for (const c of channels) await page.getByRole('button', { name: c }).first().click()
+    const row = (c) => {
+      const platform = c.split(' ').pop()
+      return page.locator('[data-testid^=channel-option-]').filter({ hasText: c.slice(0, -platform.length - 1) }).filter({ hasText: platform }).first()
+    }
+    for (const c of channels) if (!DEFAULTS.includes(c)) await row(c).click()
+    for (const c of DEFAULTS) if (!channels.includes(c)) await row(c).click()
     await page.keyboard.press('Escape')
     await h.wait(500)
   }
@@ -52,6 +61,8 @@ async function addImage(page, h, file = 'post-new-roast.png') {
 const FB = 'Atlas Coffee Roasters Facebook'
 const IG = 'atlascoffee Instagram'
 const LI = 'Sam Rivera LinkedIn'
+// What the composer starts with: the first three channels (#706).
+const DEFAULTS = ['atlascoffee.bsky.social Bluesky', 'Atlas Coffee Roasters Facebook', 'atlascoffee Instagram']
 
 export const shots = [
   // ---- Channels -------------------------------------------------------
@@ -152,13 +163,13 @@ export const shots = [
   {
     name: 'post-create-menu',
     path: 'scheduling',
-    pad: 16,
+    pad: 6,
     run: async (page, h) => {
       await page.getByRole('button', { name: 'Create', exact: true }).first().click()
       await h.wait(500)
       const item = page.getByRole('button', { name: 'Create Post' }).first()
       await h.mark(item, 1)
-      return [page.getByRole('button', { name: 'Create', exact: true }).first(), item, page.getByRole('button', { name: 'New Template' }).first()]
+      return [page.getByRole('button', { name: 'Create', exact: true }).first(), item, page.getByText('Link Platform', { exact: true }).first()]
     },
   },
   {
@@ -167,11 +178,10 @@ export const shots = [
     run: async (page, h) => {
       await page.getByRole('button', { name: 'New Post' }).first().click()
       await h.wait(700)
-      await page.getByRole('button', { name: 'Choose channels' }).first().click()
-      await h.wait(400)
-      await page.getByRole('button', { name: FB }).first().click()
-      await page.getByRole('button', { name: IG }).first().click()
-      await h.mark(page.getByRole('button', { name: 'Add another channel' }).first(), 1)
+      const plus = page.getByRole('button', { name: 'Add another channel' }).first()
+      await plus.click()
+      await h.wait(500)
+      await h.mark(plus, 1)
       return null
     },
   },
@@ -216,7 +226,7 @@ export const shots = [
     run: async (page, h) => {
       await composer(page, h, [FB])
       await write(page)
-      await page.locator('[role=dialog] input[type=text]').filter({ hasNotText: 'x' }).last().click()
+      await page.getByRole('button', { name: /^Date / }).first().click()
       await h.wait(700)
       return null
     },

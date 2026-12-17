@@ -101,32 +101,24 @@ export const more = [
     return d
   }),
   page_('store-overview', `stores/${STORE}`),
-  page_('store-products', `stores/${STORE}`, async (page, h) => {
-    await page.getByRole('button', { name: /^Products/ }).first().click()
-    await h.wait(1000)
-  }),
   page_('store-product-post', `stores/${STORE}`, async (page, h) => {
-    await h.mark(page.getByRole('button', { name: 'Create a post about this product' }).first(), 1)
+    await h.mark(page.getByRole('button', { name: 'Create post', exact: true }).first(), 1)
   }),
   {
     // The real endpoint copies product photos into storage, so it's stubbed
     // with what it returns for the first product on the page.
     ...page_('store-product-post-window', `stores/${STORE}`, async (page, h) => {
-      await page.getByRole('button', { name: 'Create a post about this product' }).first().click()
+      await page.getByRole('button', { name: 'Create post', exact: true }).first().click()
       await h.wait(2000)
       await h.wait(500)
     }),
     stubs: { 'POST stores/*/products/*/post-kit': postKit() },
   },
-  page_('store-templates', `stores/${STORE}`, async (page, h) => {
-    await page.getByRole('button', { name: 'Templates', exact: true }).first().click()
+  page_('store-templates', `stores/${STORE}?tab=templates`, async (page, h) => {
     await h.wait(1000)
   }),
 
   // ---- Library --------------------------------------------------------
-  page_('library-designs', 'designs', async (page, h) => {
-    await h.mark(page.getByRole('button', { name: 'New design' }).first(), 1)
-  }),
   page_('library-templates', 'templates', async (page, h) => {
     await h.mark(page.getByRole('button', { name: 'New template' }).first(), 1)
   }),
