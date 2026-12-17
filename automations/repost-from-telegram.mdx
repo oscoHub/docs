@@ -1,0 +1,97 @@
+---
+title: "Repost from Telegram"
+description: "Post in your Telegram channel or group, and OSCOHub republishes it on your other accounts or saves it as a draft."
+---
+
+import { Screenshot } from '/snippets/screenshot.jsx';
+
+With **Repost from Telegram**, you post on Telegram as usual, and OSCOHub republishes the post on the accounts you choose. You can also have it save posts as drafts for you to check first.
+
+You need:
+
+- A plan that includes **Repost from Telegram**: Pro or Enterprise. See [compare plans](/plans/compare-plans).
+- A [Telegram channel or group](/channels/telegram) connected.
+- At least one other account to repost to.
+
+## Set it up
+
+<Screenshot name="automations-repost-editor" alt="The Repost from Telegram editor, with the automation name, the Switched on box, the Telegram chat to repost from and the accounts to repost to" />
+
+<Steps>
+  <Step title="Start it">
+    In **Automations**, select **New automation**, then **Repost from Telegram**, then **Set up this automation**.
+  </Step>
+  <Step title="Choose the Telegram chats">
+    Under **Telegram chats**, pick the channels and groups to repost from. A chat can belong to one repost automation.
+  </Step>
+  <Step title="Choose where reposts go">
+    Under **Repost to**, pick the accounts that receive the reposts.
+  </Step>
+  <Step title="Choose what to repost">
+    Under **What to repost**, choose **Publish**, **Save as draft** or **Don't repost** for each kind of post. See below.
+  </Step>
+  <Step title="Save and switch it on">
+    Make sure **Switched on** is on, then select **Save automation**.
+  </Step>
+</Steps>
+
+<Note>
+  Only posts sent after the automation is switched on are reposted. In a group, only admins' messages count: members' messages are ignored.
+</Note>
+
+## What to repost
+
+| Kind of post | Choices |
+|---|---|
+| **Text only**, **One image**, **Several images**, **One video or GIF** | **Publish**, **Save as draft** or **Don't repost** |
+| **Several videos**, **Images and video together** | **Save as draft** or **Don't repost**. Platforms rarely accept these as they come. |
+| Polls, voice notes, stickers, files and audio | Never reposted |
+
+Files over 20 MB are skipped.
+
+## Choose accounts by hashtag
+
+Under **Choose accounts by hashtag**, you can let a hashtag in the Telegram post decide where it goes. This is optional.
+
+| Hashtag | What it does |
+|---|---|
+| **Send only with** | A post with this hashtag goes only to this account. Several accounts can share one hashtag. |
+| **Never with** | A post with this hashtag never goes to this account. |
+| **Hashtag for every account** | A post with this hashtag goes to every account. |
+| **Platform tags** | `#fb` sends to every Facebook account, `#ig` to every Instagram account, and `#no_fb` keeps a post away from all of them. |
+
+A post with no hashtag goes to every account. Select **Suggest tags** to fill them in for you.
+
+## Filters and timing
+
+| Setting | What it does |
+|---|---|
+| **Only repost posts containing** | Reposts only posts with one of these words. |
+| **Skip posts containing** | Skips posts with one of these words. |
+| **Skip forwarded messages** | Skips what was forwarded from another chat. |
+| **Wait before reposting** | Gives you time to fix a typo. An edit made meanwhile is reposted instead. |
+| **Random gap between reposts to the same account** | Spreads reposts out, so your accounts don't post in bursts. |
+| **Limit reposts per day** | For each account. Posts over the limit are saved as drafts, never lost. |
+
+## See what it did
+
+Open the automation and select **Activity**. Every Telegram post it received is listed with what it became: **Published**, **Scheduled**, **Draft** or **Skipped**, with the reason.
+
+- Select **Cancel repost** to stop a post that's still waiting.
+- Select **Try again** to retry a post that was skipped or failed.
+
+## Why a post wasn't reposted
+
+The reason is shown in **Activity**. The most common ones:
+
+| Reason | What to do |
+|---|---|
+| **it has none of the required words** / **it has a word that skips it** | Check **Filters**. |
+| **the post was tagged for other accounts** | The post's hashtags sent it elsewhere. |
+| **needs an image or video** | Some platforms, such as Instagram, don't take text-only posts. |
+| **takes one video per post** / **can't mix images and video** | Saved as a draft instead. Edit it, then publish. |
+| **the photo's shape doesn't fit it** | Crop the photo in the draft before publishing. |
+| **your plan's post limit was reached** | Retry it from **Activity** once you have room, or [upgrade](/plans/change-your-plan). |
+| **a file is too large to download** | Telegram files over 20 MB are skipped. |
+
+Posts that OSCOHub itself publishes into the Telegram chat are never reposted, so nothing goes round in a loop.

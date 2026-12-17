@@ -15,9 +15,9 @@ The post window opens. You write on the left, and the right side previews the po
 
 ## Choose your channels
 
-Select **Choose channels** and pick one or more. To add more later, select the **+** after the channels you've picked.
+When you open the post window from **Create**, it starts with up to three of your channels already picked: your social media channels first, in the order of the sidebar, then Telegram. Select the **+** after them to tick or untick channels, or the **×** on a channel to remove it.
 
-<Screenshot name="post-choose-channels" alt="The channel list open in the post window, with a Facebook Page and an Instagram account ticked, and the plus button marked" />
+<Screenshot name="post-choose-channels" alt="The channel list open from the plus button in the post window, with three channels ticked and the plus button marked" />
 
  Each channel gets its own section in the window. Each channel also counts as one post against your [plan's limits](/plans/limits#how-posts-are-counted), and the window tells you if your plan has fewer posts left than you've selected.
 
@@ -44,7 +44,7 @@ Each platform offers its own types, such as **Post**, **Reel**, **Story** and **
 The toolbar under the text box lets you:
 
 - Add images or videos from your device.
-- Search free photos from Unsplash.
+- Add media from your [Media library](/library/media), or from a link with **Import from URL**. Both are under **Add media from…**. A source marked **Soon** isn't available yet.
 - Add an emoji.
 - Insert one of your [post templates](/library/post-templates).
 
@@ -52,7 +52,7 @@ The number in the corner shows how many characters you have left on that platfor
 
 ## Edit an image
 
-Hover over an image you've added and select **Adjust aspect ratio** to crop it. From there, select **Open Advanced Image Studio** for filters, text, stickers and more. See [designs and the image studio](/library/designs).
+Hover over an image you've added and select **Adjust aspect ratio** to crop it. Pick a **Ratio** the post type accepts, drag the box or its corners, and zoom, rotate or flip the image. Select **Apply** when you're done.
 
 If an image's shape doesn't suit the post type, you'll see a warning. Select the warning icon at the top of the window to show or hide these warnings.
 
@@ -65,6 +65,8 @@ If an image's shape doesn't suit the post type, you'll see a warning. Select the
 | **Campaign name** | **Post settings** | Groups related posts. You can filter by campaign in **Scheduling**. |
 | **Internal notes** | **Post settings** | Notes for yourself. They aren't published. |
 | **Recurring post** | **Post settings** | [Repeats the post](/posts/repeat-a-post) daily, weekly or monthly. |
+| **Send the link to commenters** | Instagram and Facebook Page sections | Sends the link by private message to people who comment a keyword. See [reply to comments by DM](/automations/comment-to-dm). |
+| **Discount code** | Posts about a [product](/stores/post-about-a-product) from a WooCommerce or YouCan store | Adds one of your store's discount codes to the text, or creates a new one for this post. |
 
 ## Options for each platform
 
@@ -75,9 +77,27 @@ If an image's shape doesn't suit the post type, you'll see a warning. Select the
     If your video has realistic altered or AI-generated content, turn on the disclosure. YouTube asks you to say so when realistic people, places or events were made or meaningfully changed with AI or other tools, and it shows viewers a label.
   </Accordion>
   <Accordion title="Telegram">
-    **Enable HTML formatting** supports bold, italic, code, links and spoilers. Turn it off to send literal text.
+    Use the **Formatting** toolbar above the text for bold, italic, strikethrough, spoilers, code, links and quotes. The preview shows the result.
 
-    **Pin this message in the chat** pins it silently after publishing, and unpins the previous message OSCOHub pinned in that chat.
+    | Setting | What it does |
+    |---|---|
+    | **Pin to top of chat** | Pins the post silently once it's published, and unpins the last message OSCOHub pinned in that chat. |
+    | **Send without sound** | Subscribers get the post without a notification sound. |
+    | **Show link preview** | Shows a card for the first link in the text. Text posts only. |
+    | **Prevent forwarding and saving** | Subscribers can't forward the post, copy it or save its media. |
+    | **Hide media until tapped** | The photo or video arrives blurred and opens when tapped. |
+    | **Caption above media** | Shows the text above the photo or video. |
+    | **Delete automatically** | Deletes the post, or unpins it, a set time after it's published. The bot needs the right to delete messages. |
+
+    **Buttons** adds up to 3 link buttons under the message, such as **Buy now**. Telegram doesn't allow buttons on an album.
+
+    **Poll** is a post type of its own. Write a question and the choices, then choose whether voting is anonymous, whether people can pick more than one answer, and when the poll closes. In **Quiz mode**, mark the correct answer. Channels only allow anonymous polls.
+
+    In a group with topics, choose the **Topic** the post goes to.
+
+    A **First comment** in a group is sent as a reply to the post. In a channel, it's posted in the channel's discussion group, so the bot must be an admin there too.
+
+    You can edit a Telegram post after it's published: open its menu on the **Published** tab and select **Edit Post**. You can change its text, link preview, buttons and caption position. Telegram marks it "edited", and nobody is notified.
   </Accordion>
   <Accordion title="Instagram reels">
     You can upload a cover image for a reel.

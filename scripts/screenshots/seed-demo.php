@@ -35,7 +35,20 @@ $img = fn (string $name) => "http://localhost:4300/demo/{$name}";
 
 // Start clean: the same data every run.
 $old = User::where('email', DEMO_EMAIL)->first();
+// Fictional team members (#759), removed with the account.
+const TEAM = [
+    ['Lina Haddad', 'lina@atlascoffee.test', 'editor'],
+    ['Omar Benali', 'omar@atlascoffee.test', 'contributor'],
+    ['Mei Chen', 'mei@atlascoffee.test', 'viewer'],
+];
+foreach (TEAM as [, $email]) {
+    User::where('email', $email)->get()->each->forceDelete();
+}
 if ($old) {
+    foreach (['comment_automations', 'telegram_repost_automations', 'library_assets'] as $table) {
+        DB::table($table)->where('user_id', $old->id)->delete();
+    }
+    DB::table('workspaces')->where('owner_id', $old->id)->delete();
     DB::table('scheduled_posts')->where('user_id', $old->id)->delete();
     DB::table('notifications')->where('user_id', $old->id)->delete();
     DB::table('designs')->where('user_id', $old->id)->delete();
@@ -274,10 +287,10 @@ foreach ([
 foreach ([
     ['Customer of the month', 'To Do', 'Feature a regular and their usual order.'],
     ['Roastery tour video', 'In Progress', 'Film the morning roast, 60 seconds, vertical.'],
-    ['Water temperature myths', 'Unassigned', null],
+    ['Water temperature myths', 'To Do', null],
     ['Holiday gift guide', 'To Do', 'Three bundles, three price points.'],
     ['Farm visit recap', 'Done', 'Photos are in the shared folder.'],
-    ['Grinder comparison', 'Unassigned', null],
+    ['Grinder comparison', 'To Do', null],
 ] as [$title, $status, $content]) {
     DB::table('post_ideas')->insert([
         'user_id' => $user->id, 'title' => $title, 'status' => $status, 'content' => $content,
@@ -357,6 +370,119 @@ $post([
     'scheduled_at' => $at(2, 18),
     'status' => 'pending',
 ]);
+
+// ---- Automations (#593, #678) ---------------------------------------------
+$igPosts = ScheduledPost::where('user_id', $user->id)->where('channel_id', $ch['instagram']->id)->where('status', 'published')->limit(2)->get();
+$priceDm = App\Models\CommentAutomation::forceCreate([
+    'user_id' => $user->id, 'platform' => 'instagram', 'name' => 'Price in DMs',
+    'keywords' => ['price', 'link', 'shop'], 'match_any' => false, 'any_post' => false,
+    'delivery_mode' => 'two_step', 'opening_message' => 'Hi {{username}}! Tap below for the link.',
+    'button_label' => 'Send me the link', 'link_message' => "{{name}}\n{{price}}\n{{link}}",
+    'product_card' => true, 'link_button_label' => 'Shop now', 'fallback_url' => 'https://shop.atlascoffee.example/collections/all',
+    'public_replies' => ['Sent you a DM', 'Check your messages'], 'keyword_line' => 'Comment PRICE for the link',
+    'keyword_placement' => 'caption', 'keyword_position' => 'end', 'is_default' => true, 'active' => true,
+    'created_at' => now()->subDays(12), 'updated_at' => now()->subDays(2),
+]);
+foreach ($igPosts as $p) {
+    DB::table('comment_automation_posts')->insert([
+        'comment_automation_id' => $priceDm->id, 'channel_id' => $ch['instagram']->id, 'scheduled_post_id' => $p->id, 'media_id' => 'demo-ig-'.$p->id,
+        'active' => true, 'via_any_post' => false, 'created_at' => now()->subDays(10), 'updated_at' => now()->subDays(10),
+    ]);
+}
+App\Models\CommentAutomation::forceCreate([
+    'user_id' => $user->id, 'platform' => 'facebook', 'name' => 'Messenger link',
+    'keywords' => ['link', 'where'], 'match_any' => false, 'any_post' => true,
+    'delivery_mode' => 'direct', 'link_message' => "Here you go: {{link}}",
+    'product_card' => false, 'fallback_url' => 'https://shop.atlascoffee.example',
+    'public_replies' => ['Sent it to you in Messenger'], 'keyword_placement' => 'caption', 'keyword_position' => 'end',
+    'is_default' => false, 'active' => false,
+    'created_at' => now()->subDays(20), 'updated_at' => now()->subDays(5),
+]);
+$repost = App\Models\TelegramRepostAutomation::forceCreate([
+    'user_id' => $user->id, 'name' => 'Club news to Facebook and Instagram', 'active' => true,
+    'settings' => array_replace_recursive(App\Models\TelegramRepostAutomation::DEFAULT_SETTINGS, [
+        'types' => ['text' => 'draft'], 'wait_minutes' => 10, 'gap_min_minutes' => 5, 'gap_max_minutes' => 30,
+        'routing' => ['all_tag' => '#all', 'platform_tags' => true, 'accounts' => []],
+    ]),
+    'activated_at' => now()->subDays(9), 'created_at' => now()->subDays(9), 'updated_at' => now()->subDays(3),
+]);
+DB::table('telegram_repost_sources')->insert(['automation_id' => $repost->id, 'channel_id' => $ch['telegram']->id, 'created_at' => now(), 'updated_at' => now()]);
+foreach (['facebook', 'instagram'] as $p) {
+    DB::table('telegram_repost_destinations')->insert(['automation_id' => $repost->id, 'channel_id' => $ch[$p]->id, 'created_at' => now(), 'updated_at' => now()]);
+}
+foreach ([
+    ['New Kenya AA lot just landed. Blackcurrant and grapefruit.', 'image', 'done', null, 2],
+    ['Tasting this Saturday, 10 to 2, at the shop.', 'text', 'done', null, 4],
+    ['Forwarded: coffee price news', 'text', 'skipped', 'forwarded', 5],
+    ['Holiday gift boxes are back.', 'image', 'waiting', null, 0],
+] as $i => [$text, $kind, $status, $reason, $days]) {
+    DB::table('telegram_reposts')->insert([
+        'automation_id' => $repost->id, 'source_channel_id' => $ch['telegram']->id,
+        'message_ids' => json_encode([100 + $i]), 'text' => $text, 'items' => json_encode([]), 'kind' => $kind,
+        'forwarded' => $reason === 'forwarded', 'status' => $status, 'skip_reason' => $reason,
+        'process_after' => $status === 'waiting' ? now()->addMinutes(8) : now()->subDays($days),
+        'processed_at' => $status === 'waiting' ? null : now()->subDays($days), 'attempts' => $status === 'waiting' ? 0 : 1,
+        'created_at' => now()->subDays($days)->subMinutes(10), 'updated_at' => now()->subDays($days),
+    ]);
+}
+
+// ---- Team (#759, #764) ----------------------------------------------------
+$workspace = App\Models\Workspace::forceCreate(['owner_id' => $user->id, 'name' => 'Atlas Coffee Roasters', 'created_at' => now()->subDays(30)]);
+$members = [];
+foreach (TEAM as $i => [$name, $email, $role]) {
+    $m = User::forceCreate([
+        'name' => $name, 'email' => $email, 'password' => Hash::make(Str::random(32)), 'password_set_at' => now(),
+        'status' => 'Active', 'email_verified_at' => now(), 'onboarding_completed' => true, 'timezone' => 'UTC',
+    ]);
+    $members[$role] = $m;
+    App\Models\WorkspaceMember::forceCreate([
+        'workspace_id' => $workspace->id, 'user_id' => $m->id, 'role' => $role, 'invited_by' => $user->id,
+        'created_at' => now()->subDays(25 - $i * 5), 'updated_at' => now()->subDays(25 - $i * 5),
+    ]);
+}
+App\Models\WorkspaceInvitation::forceCreate([
+    'workspace_id' => $workspace->id, 'email' => 'jules@atlascoffee.test', 'role' => 'contributor',
+    'token_hash' => hash('sha256', Str::random(40)), 'invited_by' => $user->id,
+    'expires_at' => now()->addDays(5), 'created_at' => now()->subDays(2), 'updated_at' => now()->subDays(2),
+]);
+// A Contributor's post, waiting for approval.
+$held = $post([
+    'channel_id' => $ch['instagram']->id, 'created_by' => $members['contributor']->id,
+    'content' => "New roast, fresh this week: Ethiopia Guji, washed. Stop by for a tasting.",
+    'media_type' => 'image', 'media_urls' => [$img('post-new-roast.png')],
+    'scheduled_at' => $at(4, 11), 'status' => 'awaiting_approval', 'requires_approval' => true,
+]);
+App\Models\ReviewRequest::forceCreate([
+    'workspace_id' => $workspace->id, 'author_id' => $members['contributor']->id, 'type' => 'post', 'item_id' => $held->id,
+    'action' => 'create', 'title' => 'New roast, fresh this week', 'status' => 'waiting',
+    'created_at' => now()->subHours(5), 'updated_at' => now()->subHours(5),
+]);
+foreach ([
+    ['Shoot photos of the new Kenya AA bags', 'in_progress', 3, 'editor'],
+    ['Write captions for the holiday gift boxes', 'todo', 6, 'contributor'],
+    ['Reply to last week\'s Instagram comments', 'done', -2, 'editor'],
+] as [$title, $status, $due, $who]) {
+    $task = App\Models\TeamTask::forceCreate([
+        'workspace_id' => $workspace->id, 'title' => $title, 'status' => $status,
+        'due_on' => now()->addDays($due)->toDateString(), 'created_by' => $user->id,
+        'created_at' => now()->subDays(4), 'updated_at' => now()->subDays(1),
+    ]);
+    $task->assignees()->attach($members[$who]->id);
+}
+$log = app(App\Services\Teams\TeamActivityLog::class);
+$log->record('team_joined', null, ['role' => 'editor'], $workspace, $members['editor']);
+$log->record('post_created', $held, [], $workspace, $members['contributor']);
+$log->record('channel_connected', $ch['bluesky'], [], $workspace, $user);
+
+// ---- Media library (#703) ---------------------------------------------------
+// The shots swap these R2 paths for the local demo images.
+foreach (['post-weekend.png', 'post-new-roast.png', 'post-brew-guide.png', 'post-team.png', 'product-colombia.png', 'product-kenya.png'] as $i => $file) {
+    App\Models\LibraryAsset::forceCreate([
+        'user_id' => $user->id, 'name' => pathinfo($file, PATHINFO_FILENAME), 'path' => "posts/{$user->id}/media/demo-{$file}",
+        'type' => 'image', 'source' => $i < 4 ? 'upload' : 'link', 'bytes' => 180000 + $i * 37000,
+        'created_at' => now()->subDays(6 - $i), 'updated_at' => now()->subDays(6 - $i),
+    ]);
+}
 
 echo "Demo account ready: {$user->email} (id {$user->id}), ".ScheduledPost::where('user_id', $user->id)->count()." posts\n";
 

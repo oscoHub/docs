@@ -11,7 +11,7 @@ This folder is in `.mintignore`, so none of it is published.
 | File | What it does |
 |---|---|
 | `shoot.mjs` | Takes the screenshots. `node shoot.mjs` for all of them, `node shoot.mjs connect-` for the ones whose name starts that way. |
-| `shots.mjs`, `shots-more.mjs` | The list of shots: which page, what to click, what to mark, what to frame. |
+| `shots.mjs`, `shots-more.mjs`, `shots-v1.mjs` | The list of shots: which page, what to click, what to mark, what to frame. |
 | `seed-demo.php` | Creates the demo account and its channels, posts, statistics, store, products and library. |
 | `make-assets.mjs` | Draws the demo images: logos, product bags and post visuals. No real photos. |
 | `lib.mjs` | Sign-in, the browser, and the network block (below). |

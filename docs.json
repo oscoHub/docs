@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "almond",
   "name": "OSCOHub Help Center",
-  "description": "Guides for connecting your accounts, publishing and scheduling posts, reading your Insights, and selling from your WooCommerce store with OSCOHub.",
+  "description": "Guides for connecting your accounts, publishing and scheduling posts, automating replies and reposts, working as a team, reading your Insights, and selling from your WooCommerce, Shopify or YouCan store with OSCOHub.",
   "colors": {
     "primary": "#465FFF",
     "light": "#7592FF",
@@ -66,13 +66,14 @@
           "posts/publish-and-schedule",
           "posts/repeat-a-post",
           "posts/manage-your-posts",
+          "posts/import-posts",
           "posts/formats-and-limits"
         ]
       },
       {
         "group": "Library",
         "pages": [
-          "library/designs",
+          "library/media",
           "library/post-templates",
           "library/post-ideas"
         ]
@@ -85,10 +86,35 @@
         ]
       },
       {
+        "group": "Automations",
+        "pages": [
+          "automations/overview",
+          "automations/comment-to-dm",
+          "automations/repost-from-telegram"
+        ]
+      },
+      {
+        "group": "Teams",
+        "pages": [
+          "teams/overview",
+          "teams/reviews-and-tasks"
+        ]
+      },
+      {
         "group": "Stores",
         "pages": [
-          "stores/connect-woocommerce",
+          "stores/connect-a-store",
+          {
+            "group": "Connect a store",
+            "expanded": true,
+            "pages": [
+              "stores/connect-woocommerce",
+              "stores/connect-shopify",
+              "stores/connect-youcan"
+            ]
+          },
           "stores/products",
+          "stores/import-products",
           "stores/post-about-a-product",
           "stores/product-post-templates"
         ]
@@ -151,5 +177,11 @@
       "title": "We couldn't find that page",
       "description": "It may have moved. Try the search above, or go back to the [Help Center home](/)."
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/library/designs",
+      "destination": "/library/media"
+    }
+  ]
 }

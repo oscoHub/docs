@@ -34,13 +34,15 @@ Telegram connects through a bot that you create and own. The bot must be an admi
     <Screenshot name="connect-messaging-window" alt="The Connect messaging window with the Telegram card marked" />
   </Step>
   <Step title="Enter your token">
-    Paste the bot token and select **Detect Groups & Channels**. Select the chats you want and select **Connect Telegram**.
+    Paste the bot token and select **Detect Groups & Channels**. Under **Choose where to publish**, select the chats you want and select **Connect Telegram**. A chat already connected is marked **Connected**.
 
     <Screenshot name="connect-telegram-details" alt="The Enter Details stage of the Connect Telegram window, with a field for the bot token" />
   </Step>
 </Steps>
 
-Each group or channel you connect counts as one messaging channel on your plan.
+Each group or channel you connect counts as one messaging channel on your plan. A Telegram chat can belong to one OSCOHub account only.
+
+A connected chat opens its own page, like any other channel, with its posts. To repost what you post in a Telegram chat to your other accounts, set up [repost from Telegram](/automations/repost-from-telegram).
 
 ## If your chat isn't detected
 
@@ -48,7 +50,7 @@ You can enter the chat ID yourself. Forward any message from your group to **@us
 
 ## What you can publish
 
-Text, a photo, a video, an album or a PDF document. You can also format your text and pin a message. See [formats and limits](/posts/formats-and-limits#telegram).
+Text, a photo, a video, an album, a PDF document or a poll. You can format your text, add link buttons, pin the message, delete it automatically after a set time, and edit it after it's published. See [create a post](/posts/create-a-post#options-for-each-platform) and [formats and limits](/posts/formats-and-limits#telegram).
 
 ## Common problems
 
@@ -64,6 +66,12 @@ Text, a photo, a video, an album or a PDF document. You can also format your tex
   </Accordion>
   <Accordion title="A webhook is already registered for this bot">
     The bot is already connected. Disconnect the existing connection in OSCOHub first, then try again.
+  </Accordion>
+  <Accordion title="This chat is connected to another OSCOHub account">
+    A Telegram chat can belong to one account only. Disconnect it in the other account first.
+  </Accordion>
+  <Accordion title="Telegram can't deliver this chat's new posts to OSCOHub">
+    Reposts from this chat stop until it's fixed. Connect the chat again. If it keeps happening, [contact support](/help/contact-support).
   </Accordion>
   <Accordion title="The bot can no longer reach this chat">
     Check that the bot is still a member and that the chat still exists.

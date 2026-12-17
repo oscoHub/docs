@@ -1,0 +1,97 @@
+---
+title: "Reply to comments by DM"
+description: "Send the product link in a private message to anyone who comments a keyword on your Instagram or Facebook post."
+---
+
+import { Screenshot } from '/snippets/screenshot.jsx';
+
+With a comment-to-DM automation, someone comments a word such as "price" under your post, and OSCOHub sends them the link in a private message. On Instagram the message arrives in their DMs. On a Facebook Page it arrives in Messenger.
+
+You need:
+
+- For Instagram, an [Instagram account](/channels/instagram) connected.
+- For Facebook, a [Facebook Page](/channels/facebook) connected with messaging allowed. A Page connected before OSCOHub could send Messenger messages has to be connected again.
+
+Each automation belongs to one platform. Make one for Instagram and another for Facebook if you use both.
+
+## Set one up
+
+<Screenshot name="automations-comment-editor" alt="The Comment to DM editor, with the automation name, the Any post or reel switch, two picked posts and a phone preview of the post" />
+
+<Steps>
+  <Step title="Start it">
+    In **Automations**, select **New automation**, then **Reply to Instagram comments by DM** or **Reply to Facebook comments in Messenger**. Select **Set up this automation**.
+  </Step>
+  <Step title="Choose the posts">
+    Under **Select a post or reel**, choose **Any post or reel** to answer every post on all your accounts on that platform, including posts you publish outside OSCOHub. Or pick the posts it answers, account by account.
+  </Step>
+  <Step title="Choose the keywords">
+    Add the words that trigger the message, up to 20, or start from a suggestion. Capitals, accents and extra spaces don't matter. Choose **Any comment** instead to answer every comment.
+  </Step>
+  <Step title="Choose how the link is delivered">
+    See [delivery](#delivery) below.
+  </Step>
+  <Step title="Write the messages">
+    Write the text and button labels. Select **Insert a field** to add the product's name, price or link, so one automation works for every product.
+  </Step>
+  <Step title="Save">
+    Select **Save automation**. It starts answering straight away.
+  </Step>
+</Steps>
+
+## Delivery
+
+Instagram allows one message in reply to a comment. More are allowed once the person taps a button or answers.
+
+| Mode | What the person gets |
+|---|---|
+| **Two steps** (recommended) | A short message with a button. The product link arrives when they tap it. |
+| **Direct** | The link in the first message. Fastest, with nothing to tap. |
+| **Follow first** | After they tap, OSCOHub checks they follow you. If they don't, it asks them to, then sends the link. Instagram only. |
+
+Switch on **Show the product card** to send the product's picture, name and price from your store, with a button under it.
+
+## Which link is sent
+
+A post about a [store product](/stores/post-about-a-product) sends that product's link. Otherwise the message sends **Link to send**, the automation's own link. You can change the link for a single post in the post window.
+
+<Warning>
+  A post with no product and no link gets no message. The post window warns you before you publish.
+</Warning>
+
+## Extras
+
+| Setting | What it does |
+|---|---|
+| **Reply under the comment** | Posts a public reply under the comment, so other readers see you answered. Add several replies and one is picked at random each time. |
+| **Tell followers the keyword** | Adds a line telling people which word to comment to each post that uses the automation, in the caption, as the first comment, or both. |
+| **Post a comment telling people the keyword** | When you pick a post that's already live, posts that line as a comment under it. |
+| **Also reply to matching comments from the last 7 days** | When you pick a post that's already live, answers comments it already has. |
+| **Use for new product posts** | Switches the automation on whenever you create a post from a product. You can switch it off for any post. |
+
+## Switch it on for a post
+
+When you create an Instagram post or reel, or a Facebook Page post, the post window shows **Send the link to commenters**. Switch it on and choose the automation. Stories can't use it.
+
+To stop answering a post, open the automation's **Posts**, hover the post, and select **Stop answering this post**. Its numbers are kept.
+
+## See what it did
+
+Open the automation and select **Activity** to see every comment it matched and each message sent.
+
+| Status | Meaning |
+|---|---|
+| **Waiting for a tap** | The first message was sent. The link goes once they tap the button. |
+| **Asked to follow** | They don't follow you yet, so they were asked to. |
+| **Link sent** | Done. |
+| **Trying again** | Meta held the message back. OSCOHub tries again. |
+| **Not answered** | The comment was left alone, for example because they already got a message for this post. |
+| **Failed** | The message couldn't be sent. |
+
+## Good to know
+
+- Each person gets one message per post, however many times they comment.
+- Your own comments never get a message.
+- Instagram limits how many messages an account sends per hour. Messages over the limit wait and go out shortly.
+- If another messaging app handles a conversation, Instagram refuses OSCOHub's message. Check whether another tool is connected to the account.
+- After 90 days, a comment's text is removed from **Activity**.

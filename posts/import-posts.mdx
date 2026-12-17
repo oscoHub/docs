@@ -1,0 +1,76 @@
+---
+title: "Import posts from a file"
+sidebarTitle: "Import posts"
+description: "Create many posts at once from a CSV or Excel file, as drafts or scheduled."
+---
+
+import { Screenshot } from '/snippets/screenshot.jsx';
+
+If you plan your posts in a spreadsheet, you can bring them all into OSCOHub at once. Every row is checked before anything is saved.
+
+## Prepare your file
+
+Use a CSV or Excel (`.xlsx`) file, up to 5 MB and 1,000 rows. To start from the right columns, open the import window and download the **CSV** or **Excel** template.
+
+| Column | What to put in it |
+|---|---|
+| **Channel** (required) | The channel's name as OSCOHub shows it, or its handle. |
+| **Platform** | The platform's name, such as Instagram. Needed only if two of your channels share a name. |
+| **Text** | The post's text. |
+| **Date and time** | When it goes out, such as `2026-12-31 18:30` or `31/12/2026 18:30`. Required when you schedule. |
+| **Time zone** | Such as `Africa/Casablanca` or `Europe/Paris`. If empty, the channel's time zone is used. |
+| **Media links** | Links to images or videos, separated by spaces, commas or vertical bars. Up to 20. OSCOHub downloads them. |
+| **First comment** | Published as a comment right after the post. |
+| **Title** | For YouTube. If empty, the text's first line is used. |
+| **Campaign**, **Tags**, **Notes** | Optional. The same as in the post window. |
+
+Column names don't have to match exactly. In the second step you choose which column goes into each field.
+
+## Import it
+
+<Screenshot name="post-import" alt="The Import posts window on its File step, with a drop area and CSV and Excel templates" />
+
+<Steps>
+  <Step title="Open the import window">
+    On **Scheduling**, select **Import from a file**.
+  </Step>
+  <Step title="Choose the file">
+    Drop your file in the window or browse for it.
+  </Step>
+  <Step title="Match the columns">
+    Check which column of your file goes into each field. Choose **— Not imported —** for a column you don't need.
+  </Step>
+  <Step title="Check the rows">
+    Select **Check the rows**. OSCOHub lists each row with an error and the reason. Nothing has been saved yet.
+  </Step>
+  <Step title="Choose what to do">
+    Under **What to do with the posts**, choose **Save them as drafts** (recommended) or **Schedule them**. Then start the import.
+  </Step>
+</Steps>
+
+You can close the window while the import runs. You get a notification when it ends.
+
+Rows with errors are skipped. When the import ends, select **Download the error report** to fix them, then import that file again.
+
+## Common errors
+
+<AccordionGroup>
+  <Accordion title="No connected channel is called …">
+    Use the channel's name exactly as OSCOHub shows it in the sidebar, or its handle. If two channels share a name, fill in **Platform** too.
+  </Accordion>
+  <Accordion title="The date … can't be read">
+    Write it as `2026-12-31 18:30`, or `31/12/2026 18:30`. When a date could be read either way, such as `05/06`, the day comes first.
+  </Accordion>
+  <Accordion title="The date … is in the past">
+    Change it to a future date, or import the post as a draft with no date.
+  </Accordion>
+  <Accordion title="The time zone … is unknown">
+    Use a name like `Africa/Casablanca` or `Europe/Paris`.
+  </Accordion>
+</AccordionGroup>
+
+## Your plan
+
+Imported posts count against your plan like any other. If the file has more posts than your plan allows today or this month, only the first ones that fit are imported, and the window tells you before you start. See [understand your limits](/plans/limits).
+
+In a [team](/teams/reviews-and-tasks), a Contributor's scheduled posts wait for approval.
