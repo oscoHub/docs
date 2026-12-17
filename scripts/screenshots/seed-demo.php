@@ -274,10 +274,10 @@ foreach ([
 foreach ([
     ['Customer of the month', 'To Do', 'Feature a regular and their usual order.'],
     ['Roastery tour video', 'In Progress', 'Film the morning roast, 60 seconds, vertical.'],
-    ['Water temperature myths', 'Unassigned', null],
+    ['Water temperature myths', 'To Do', null],
     ['Holiday gift guide', 'To Do', 'Three bundles, three price points.'],
     ['Farm visit recap', 'Done', 'Photos are in the shared folder.'],
-    ['Grinder comparison', 'Unassigned', null],
+    ['Grinder comparison', 'To Do', null],
 ] as [$title, $status, $content]) {
     DB::table('post_ideas')->insert([
         'user_id' => $user->id, 'title' => $title, 'status' => $status, 'content' => $content,
