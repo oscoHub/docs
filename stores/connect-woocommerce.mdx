@@ -6,7 +6,7 @@ description: "Link your WooCommerce store to OSCOHub in one click, or with API k
 
 import { Screenshot } from '/snippets/screenshot.jsx';
 
-OSCOHub connects to WooCommerce stores on WordPress. Other store platforms marked **Coming Soon** in the connect window can't be connected yet. Your plan sets [how many stores you can connect](/plans/compare-plans).
+OSCOHub connects to WooCommerce stores on WordPress. To compare it with Shopify and YouCan, see [connect a store](/stores/connect-a-store). Your plan sets [how many stores you can connect](/plans/compare-plans).
 
 <Steps>
   <Step title="Open the connect window">
@@ -15,7 +15,7 @@ OSCOHub connects to WooCommerce stores on WordPress. Other store platforms marke
     <Screenshot name="store-connect-window" alt="The Connect a store window with the WooCommerce card marked" />
   </Step>
   <Step title="Enter your store address">
-    Enter the address customers use to visit your shop, such as `my-store.ma`, then select **Continue**. OSCOHub checks that it can find your store.
+    Enter the address customers use to visit your shop, such as `my-store.ma`, then select **Find my store**. OSCOHub checks that the site is online, runs WordPress, has its store API turned on, and has WooCommerce installed.
 
     <Screenshot name="store-connect-form" alt="The WooCommerce connect window with a store address entered" />
   </Step>
@@ -26,7 +26,7 @@ OSCOHub connects to WooCommerce stores on WordPress. Other store platforms marke
 
 <Tabs>
   <Tab title="In one click">
-    Select **Approve on my store**. We send you to your own store to approve the connection, so there's nothing to copy.
+    Select **Approve on** your store's address. We send you to your own store to approve the connection, so there's nothing to copy. OSCOHub can read your products, prices and stock, and create and update the products you edit here. Your customers, orders and payments stay private.
   </Tab>
   <Tab title="With API keys">
     Select **Or connect with API keys instead**, then:
@@ -40,26 +40,35 @@ OSCOHub connects to WooCommerce stores on WordPress. Other store platforms marke
 
 Your store now appears under **Stores** in the sidebar. Next, [import your products](/stores/products).
 
-## Manage the connection
-
-Open your store from the sidebar.
-
-| Action | What it does |
-|---|---|
-| **Check Connection** | Tests that OSCOHub can reach your store and that its keys work. OSCOHub also checks every day. |
-| **Pause Store** | Stops OSCOHub publishing to your store. You can still browse and sync products. Posts about its products [won't go out](/stores/post-about-a-product#what-happens-before-the-post-goes-out) while it's paused. |
-| **Disconnect** (on the **Settings** tab) | Stops syncing and deletes the store's API keys. Your products stay in OSCOHub, and you can connect again at any time. Posts about its products can no longer be published. |
+To manage the connection later, see [store settings](/stores/products#store-settings).
 
 ## Common problems
 
+OSCOHub shows what went wrong, and a button to fix it where it can.
+
 <AccordionGroup>
-  <Accordion title="We did not receive the keys from your store">
-    The one-click approval didn't finish. Try again, or use the API keys option.
+  <Accordion title="We can't reach your store">
+    The site didn't answer. Check the spelling, then open it in your browser to make sure it's online.
   </Accordion>
-  <Accordion title="That store is already connected">
+  <Accordion title="Your store blocked our check">
+    A firewall or security plugin, such as Cloudflare, Wordfence or a maintenance mode, turned OSCOHub away. Allow OSCOHub in it, or pause it for a minute, then select **Check again**.
+  </Accordion>
+  <Accordion title="Your store's API is turned off">
+    WordPress is blocking the address OSCOHub reads your store from. In your WordPress admin, open **Settings**, **Permalinks**, choose **Post name**, and save. If a security plugin is installed, allow `/wp-json`.
+  </Accordion>
+  <Accordion title="WooCommerce isn't installed on this site">
+    Install and activate the WooCommerce plugin in WordPress, then check again.
+  </Accordion>
+  <Accordion title="This shop runs on another platform, not WooCommerce">
+    The site isn't built with WordPress. If it's a Shopify or YouCan store, connect it as one. See [connect a store](/stores/connect-a-store).
+  </Accordion>
+  <Accordion title="Your store isn't connected yet">
+    You left your store before approving, or the approval didn't reach us. Nothing was changed on your store. Select **Approve again**, or connect with API keys instead.
+  </Accordion>
+  <Accordion title="These keys can only read">
+    OSCOHub also needs to update products. Create a new key with **Read/Write** permission.
+  </Accordion>
+  <Accordion title="Your store is already connected">
     You'll find it in the sidebar under **Stores**.
-  </Accordion>
-  <Accordion title="OSCOHub could not reach your store">
-    Check that the site is online, then select **Check Connection** again.
   </Accordion>
 </AccordionGroup>

@@ -1,6 +1,6 @@
 ---
 title: "Manage your posts"
-description: "Find, edit, duplicate, retry and delete your posts from the Scheduling page."
+description: "Find, move, edit, duplicate, retry and delete your posts from the Scheduling page."
 ---
 
 import { Screenshot } from '/snippets/screenshot.jsx';
@@ -13,16 +13,40 @@ import { Screenshot } from '/snippets/screenshot.jsx';
 
 | Tab | What's in it |
 |---|---|
-| **Schedule** | Your posts on a calendar. Switch to **List** to see them as a list. |
+| **Schedule** | Your posts on a calendar, by month or by week. Switch to **List** to see them as cards. |
 | **Pending** | Posts waiting for their time, being published, or paused. |
 | **Drafts** | Posts you saved to finish later. |
 | **Published** | Posts that went out. |
 | **Recurring** | Your [repeating posts](/posts/repeat-a-post). |
 | **Issues** | Posts that failed or were cancelled. |
+| **Approval** | In a [team](/teams/reviews-and-tasks), posts waiting for someone to approve them. Shown only while a post is waiting. |
 
-A coloured dot on each post's icon in the calendar shows its state at a glance. Select **List** at the top right of the calendar to see the same posts as cards.
+A coloured dot on each post's icon in the calendar shows its state at a glance. Select **List** at the top right of the calendar to see the same posts as cards. Each card has **Preview**, and **Edit** or **Retry** when the post can still change.
 
 <Screenshot name="manage-list" alt="The Schedule tab in list view, showing post cards with their channel, type, status, text, image, date and time" />
+
+## The calendar
+
+Choose **Month** or **Week** at the top right of the calendar. OSCOHub remembers your choice.
+
+| View | What it shows |
+|---|---|
+| **Month** | Each day with an icon for every post. Select a busy day to see all its posts. |
+| **Week** | Each day split into hours, with each post's channel, time and first words. Times follow your account's time zone, shown under the calendar. |
+
+In the week view, select an empty hour to create a post at that time.
+
+### Move a post to another time
+
+Drag a scheduled post or a draft to another day in the month view, or another hour in the week view. On a phone, press and hold the post, then drag it. The post keeps its minutes and everything else about it.
+
+You can also open the post's **Preview** and select **Move to…** to pick a new date and time.
+
+OSCOHub checks the move as if you were scheduling the post again: the time must be in the future, the channel must be active, and your plan's limits apply. If the move is refused, the post goes back to where it was and you see the reason.
+
+<Note>
+  Published, failed and imported posts can't be moved. In a team, moving a post needs a role that can publish.
+</Note>
 
 ## Find a post
 
@@ -38,9 +62,12 @@ Open the menu (**...**) on a post card. The options depend on the post's state.
 |---|---|
 | **Pending** | Edit Post, Duplicate, Publish Now, Move to Draft, Delete |
 | **Draft** | Edit Post, Duplicate, Move to Schedule, Publish Now, Delete |
-| **Published** | Duplicate, Delete Local Only, Delete from Social Media |
+| **Approval** | Approve, Send back, Edit Post, Duplicate, Delete |
+| **Published** | Duplicate, Delete. Telegram posts also have Edit Post. |
 | **Recurring** | Stop recurring, Duplicate, Delete |
 | **Issues** | Retry (on failed posts), Delete |
+
+A post that's already publishing can't be published again or moved to drafts.
 
 **Duplicate** creates a copy you can change and publish separately.
 
@@ -56,10 +83,10 @@ See [troubleshooting](/help/troubleshooting#a-post-failed-to-publish) for what e
 
 ## Delete a post
 
-For a post that's already published, you have two choices:
+For a post that's already published, **Delete** asks what to remove:
 
-- **Delete Local Only** removes it from OSCOHub. It stays live on the platform.
-- **Delete from Social Media** removes it from both OSCOHub and the platform.
+- **Remove from OSCOHub only** keeps it live on the platform.
+- **Delete from OSCOHub and** the platform's name, such as **Delete from OSCOHub and Instagram**, removes it from both.
 
 Neither can be undone.
 
@@ -72,6 +99,12 @@ Deleting a published post doesn't give you back the post it used on your plan. D
 ## Open a published post
 
 Select **View Post** on a published post to open it on the platform. Select **Preview** to see it in OSCOHub with its details. To see how it performed, [open it in Insights](/insights/overview#one-post).
+
+## Posts made outside OSCOHub
+
+When you connect a channel, OSCOHub brings in your latest posts from it, so your history and statistics are in one place. They're marked **Imported**. On a channel's page, use **Show published posts** to see **All**, only those from **OSCOHub**, or only **Imported** ones.
+
+OSCOHub keeps a small preview of an imported post. Open it on the platform to see it in full. Imported posts don't count against your plan.
 
 ## Older posts
 

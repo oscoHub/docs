@@ -1,0 +1,60 @@
+---
+title: "Import products from a file"
+sidebarTitle: "Import products"
+description: "Add or update many products in your store at once from a CSV or Excel file."
+---
+
+You can create or update many products at once from a spreadsheet. They're saved in your store, just as if you'd added them in OSCOHub one by one. Every row is checked before anything is saved.
+
+## Prepare your file
+
+Use a CSV or Excel (`.xlsx`) file, up to 5 MB and 1,000 rows. To start from the right columns, open the import window and download the **CSV** or **Excel** template.
+
+| Column | What to put in it |
+|---|---|
+| **Name** | The product's name. |
+| **SKU** | Its stock code. Used to find a product that's already in your store. |
+| **Description**, **Short description** | The product's texts. |
+| **Regular price**, **Sale price** | Its prices. |
+| **Stock status**, **Stock quantity** | Whether it's in stock, and how many. |
+| **Categories**, **Tags** | Names from your store, or new ones. |
+| **Image links** | Links to the product's photos. OSCOHub downloads them. |
+| **Status** | `publish` or `draft`. |
+
+Column names don't have to match exactly. In the second step you choose which column goes into each field.
+
+## Import it
+
+<Steps>
+  <Step title="Open the import window">
+    On your store's page, open the **⋯** menu and select **Import from a file**. You can also find it on the **Products** tab.
+  </Step>
+  <Step title="Choose the file">
+    Drop your file in the window or browse for it.
+  </Step>
+  <Step title="Match the columns">
+    Check which column of your file goes into each field.
+  </Step>
+  <Step title="Choose what to do with new names">
+    If your file has categories or tags your store doesn't have yet, choose for each one: **Create it in your store**, **Use one of your store's**, or **Leave it out**.
+  </Step>
+  <Step title="Check the rows and start">
+    OSCOHub lists each row with an error and the reason. Then start the import.
+  </Step>
+</Steps>
+
+You can close the window while the import runs. You get a notification when it ends. Rows with errors are skipped. Select **Download the error report** to fix them, then import that file again.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| **Update products whose SKU is already in the store** | Updates those products with the row's values. When it's off, such rows are reported as errors and nothing is overwritten. |
+| **New products without a status are saved as** | **Draft** or **Published**. |
+
+Photos are only ever added to a product, never removed.
+
+## Good to know
+
+- On Shopify, collections can't sit inside one another. A path such as "Clothing > Dresses" becomes two collections, Clothing and Dresses.
+- In a [team](/teams/reviews-and-tasks), a Contributor's rows wait for review before they reach your store.

@@ -1,47 +1,60 @@
 ---
-title: "Import and edit your products"
+title: "Manage your store's products"
 sidebarTitle: "Products"
-description: "Bring your catalogue into OSCOHub, see what to promote next, and edit products directly in your store."
+description: "See what to promote next, find and edit products, organise categories and tags, and manage your store's settings."
 ---
 
 import { Screenshot } from '/snippets/screenshot.jsx';
 
-Open your store from the sidebar. Its page has five tabs: **Overview**, **Products**, **Templates**, **Schedule** and **Settings**.
+Open your store from **Stores** in the sidebar. Its page has these tabs: **Overview**, **Products**, **Categories**, **Tags**, **SEO**, **Templates**, **Schedule** and **Settings**. **Tags** and **SEO** appear only for [platforms that have them](/stores/connect-a-store#what-each-platform-can-do).
 
-<Screenshot name="store-overview" alt="A store page on its Overview tab, with product counts, best sellers and suggestions of what to post" caption="A store's Overview tab" />
+<Screenshot name="store-overview" alt="A store page on its Overview tab, with product counts, what to post next and products to fix before posting" caption="A store's Overview tab" />
 
-## Import your products
+The **Create** button at the top right starts a **New product**, a post (**Post about products**), a **New category**, a **New tag** or a **New caption template**. The **⋯** menu beside it has **Pause Store**, **Check Connection**, **Import from a file**, **Visit Store** and **Disconnect**.
 
-<Screenshot name="store-products" alt="The Products tab of a store, listing products with photo, price, stock and how often each was promoted" />
+## Bring in your products
 
-On the **Products** tab, choose how many to bring in, either the latest ones or **Everything**, then select **Import products**. A large catalogue can take a minute, and you can leave the page while it runs.
+OSCOHub reads your catalogue when you connect the store. To bring in changes since then, select **Sync now**. The sync report says how many products were added, updated and removed.
 
-To bring in later changes, select **Sync now**. Each sync also refreshes the icon and logo OSCOHub finds on your store.
+If a product was deleted in your store, the sync removes it from OSCOHub too, and cancels its scheduled posts. If your store suddenly lists no products at all, OSCOHub asks before removing anything: the connection may have lost its permission. In that case, reconnect the store and sync again.
 
-Importing in bulk [depends on your plan](/plans/compare-plans).
+To add many products at once, [import them from a file](/stores/import-products).
 
 ## See what to post next
 
-The **Overview** tab suggests products that can be bought right now:
+The **Overview** tab shows your catalogue at a glance, and suggests products that can be bought right now:
 
 | Suggestion | What it shows |
 |---|---|
-| **Bestsellers never promoted** | Products that already sell and have never had a post. |
+| **Bestsellers** | Products that sell best. |
 | **New arrivals** | Added to your store in the last 30 days. |
-| **On sale now** | Current discounts, ending soonest first. |
+| **On sale** | Current discounts, ending soonest first. |
 | **Top rated** | Products your customers reviewed best. |
 
-**Fix before posting** lists products that would make a weak post, such as those with no photo or no short description.
+Select **Create post** next to any of them. **Fix before posting** lists products that would make a weak post, such as those with only one or two photos.
 
 ## Find a product
 
-On the **Products** tab, search by name or SKU. You can filter by category, stock, whether it's been promoted, and number of photos, then sort the results. A separate view lists your categories.
+On the **Products** tab, search by name or SKU, and select **Filters** to narrow by category, stock, whether it's been promoted, and number of photos.
 
-The **Schedule** tab shows your products on a calendar, on the day each was published or is scheduled to be.
+Select a product's picture to **Preview** it: its details, photos, sales, rating and the posts about it. Use the arrows to go through your products. From the preview you can **Edit product**, **View in store** or **Create post**.
+
+## Work on several products
+
+Select the circle on each product you want. A bar appears at the bottom of the page with what you can do with them:
+
+| Action | What it does |
+|---|---|
+| **Create post** | One post with all of them, or a post for each. See [post about a product](/stores/post-about-a-product#post-about-several-products). |
+| **Set category** | Replaces each product's categories with the ones you tick. |
+| **Edit tags** | Adds or removes tags, keeping each product's other tags. |
+| **Delete** | Deletes them. See below. |
+
+**Set category** and **Edit tags** save in your store, product by product. Where the store refuses a product, OSCOHub lists it with the reason.
 
 ## Add or edit a product
 
-Select **New Product**, or open an existing product. Changes save **directly to your store**, and your store shows them as soon as you save.
+Select **Create**, then **New product**, or open a product's menu and select **Edit product**. Changes save **directly to your store**.
 
 | Section | What you can edit |
 |---|---|
@@ -51,17 +64,52 @@ Select **New Product**, or open an existing product. Changes save **directly to 
 | **Shipping** | Weight, dimensions and shipping class |
 | **Linked products** | Upsells and cross-sells |
 | **Advanced** | URL slug, catalog visibility, featured status, reviews and purchase note |
+| **Search engine (SEO)** | The title and description search engines show. Filled from the product as you type. |
 
-When you're ready, choose how to save: **Save draft** keeps it hidden from customers, **Publish** puts it on sale, and **Schedule** makes it go live at a time you pick.
+Sections the platform doesn't have aren't shown. When you're ready, choose how to save: **Save draft** keeps it hidden from customers, **Publish** puts it on sale, and **Schedule** makes it go live at a date and time you pick.
 
-Before changes go live on a published product, OSCOHub shows you what's changing so you can check it first.
+When you publish a product, OSCOHub offers to create a post for it, with its name, price, description, photos and link already filled in.
 
-To see the result, use **Live preview**, which is an approximation of a standard product page, or **On my store** to open the real page in your theme.
+## Delete products
+
+Open a product's menu and select **Delete product**, or select several and choose **Delete** in the bar. OSCOHub tells you first what happens:
+
+- On some platforms the product goes to the store's bin, where you can restore it. On others it's deleted for good.
+- Its scheduled posts are cancelled. Posts already published stay as they are.
+
+## Categories and tags
+
+On the **Categories** tab, create or edit a category's name, parent, description and image. Changes save directly to your store.
+
+On the **Tags** tab, rename, merge or delete tags. Tags become hashtags in [product post templates](/stores/product-post-templates). For each tag, choose how it's written as a hashtag, or leave it out of captions.
+
+## SEO
+
+On a WooCommerce store with Yoast SEO or Rank Math, the **SEO** tab shows which products have a search title, a meta description and a focus keyword. Select **Needs work** to see the ones missing something, and select a product to fill them in, with a Google preview. Changes save to the plugin in WordPress.
+
+Without either plugin, the tab explains how to add one. Both have a free version.
+
+## Schedule
+
+The **Schedule** tab shows your products on a calendar, on the day each was published or is scheduled to be.
+
+## Store settings
+
+The **Settings** tab has these sections:
+
+| Section | What's in it |
+|---|---|
+| **Connection** | How OSCOHub reaches your store. **Test connection** checks it. On Shopify and YouCan, **Reconnect** approves OSCOHub again. |
+| **Sync** | Whether **Live updates from your store** are on, and how many products to import. |
+| **SEO plugin** | On WooCommerce, which plugin's fields the **SEO** tab edits. |
+| **Brand** | Your store's logo and icon. **Fetch from site** reads them again. |
+| **Contact and captions** | Details used in product post captions. |
+| **Danger zone** | Pause or disconnect the store. |
+
+**Pause** stops OSCOHub publishing posts about the store's products and making changes to the store. Nothing is deleted, and you can still browse and sync.
+
+**Disconnect** stops syncing and removes OSCOHub's access. Your products stay in OSCOHub, and you can connect again at any time. Posts about its products can no longer be published.
 
 <Note>
-  Some things stay in your WooCommerce admin. That includes variations on a variable product, and deleting a category.
+  Some things stay in your store's own admin. That includes variations on a variable product, and deleting a category.
 </Note>
-
-## Edit categories
-
-In the categories view, select **New category** or edit an existing one. You can set its name, parent, description and image. Changes save directly to your store.
